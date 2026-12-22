@@ -16,7 +16,7 @@ function Clock() {
     const [time, setTime] = useState<number>(0) // in ms 
     const [isRunning, setRunning] = useState<boolean>(false)
     const [laps, setLaps] = useState<ILaps>([])
-    const timerRef = useRef()
+    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
     function tick() {
         setTime(prevVal => prevVal += 1)

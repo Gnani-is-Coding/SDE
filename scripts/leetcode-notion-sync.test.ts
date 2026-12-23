@@ -37,6 +37,10 @@ describe('slugFromLeetCodeUrl', () => {
     expect(slugFromLeetCodeUrl('https://leetcode.com/problems/two-sum-ii/description/')).toBe('two-sum-ii');
   });
 
+  it('reads URLs saved without https://', () => {
+    expect(slugFromLeetCodeUrl('leetcode.com/problems/contains-duplicate/')).toBe('contains-duplicate');
+  });
+
   it('returns undefined for non-problem or invalid URLs', () => {
     expect(slugFromLeetCodeUrl('https://leetcode.com/u/someone/')).toBeUndefined();
     expect(slugFromLeetCodeUrl('not a url')).toBeUndefined();

@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 const NOTION_API = 'https://api.notion.com/v1';
 const NOTION_VERSION = '2026-12-01';
 const PROBLEM_FOLDER = /^\d+-([a-z0-9-]+)$/;
+const PROBLEM_URL = /(?:^|\/)problems\/([^/?#]+)/;
 const ZERO_SHA = /^0+$/;
 
 type UnknownRecord = Readonly<Record<string, unknown>>;
@@ -38,12 +39,7 @@ export function extractProblemSlugs(paths: readonly string[]): string[] {
 }
 
 export function slugFromLeetCodeUrl(url: string): string | undefined {
-  try {
-    const [section, slug] = new URL(url).pathname.split('/').filter(Boolean);
-    return section === 'problems' ? slug : undefined;
-  } catch {
-    return undefined;
-  }
+  return PROBLEM_URL.exec(url)?.[1];
 }
 
 function listChangedFiles(beforeSha: string, afterSha: string): string[] {
@@ -94,11 +90,17 @@ function matchingRowIds(body: unknown, slug: string): string[] {
   return ids;
 }
 
+function resultCount(body: unknown): number {
+  return isRecord(body) && Array.isArray(body.results) ? body.results.length : 0;
+}
+
 async function findRowIds(config: SyncConfig, slug: string): Promise<string[]> {
   const body = await notionRequest(config, 'POST', `/data_sources/${config.dataSourceId}/query`, {
-    filter: { property: 'Link', url: { contains: `/problems/${slug}` } },
+    filter: { property: 'Link', url: { contains: `problems/${slug}` } },
   });
-  return matchingRowIds(body, slug);
+  const ids = matchingRowIds(body, slug);
+  if (ids.length === 0) console.warn(`Query returned ${resultCount(body)} row(s) for ${slug}, none matched.`);
+  return ids;
 }
 
 async function markDone(config: SyncConfig, pageId: string): Promise<void> {

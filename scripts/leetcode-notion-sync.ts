@@ -70,10 +70,10 @@ async function notionRequest(
   return response.json();
 }
 
-function pageLinkUrl(row: UnknownRecord): string | undefined {
-  const properties = row.properties;
-  if (!isRecord(properties) || !isRecord(properties.Link)) return undefined;
-  return typeof properties.Link.url === 'string' ? properties.Link.url : undefined;
+// match the slug anywhere in the row: the Link value's shape varies by Notion-Version
+function rowHasSlug(row: UnknownRecord, slug: string): boolean {
+  const urls = JSON.stringify(row.properties ?? {}).match(/[^"]*problems\/[^"]*/g) ?? [];
+  return urls.some((url) => slugFromLeetCodeUrl(url) === slug);
 }
 
 function matchingRowIds(body: unknown, slug: string): string[] {
@@ -82,8 +82,7 @@ function matchingRowIds(body: unknown, slug: string): string[] {
   }
   const ids: string[] = [];
   for (const row of body.results.filter(isRecord)) {
-    const link = pageLinkUrl(row);
-    if (typeof row.id === 'string' && link && slugFromLeetCodeUrl(link) === slug) {
+    if (typeof row.id === 'string' && rowHasSlug(row, slug)) {
       ids.push(row.id);
     }
   }
@@ -94,12 +93,28 @@ function resultCount(body: unknown): number {
   return isRecord(body) && Array.isArray(body.results) ? body.results.length : 0;
 }
 
+// logs only property names and the Link value: Actions logs are public on this repo
+function logRowShapes(body: unknown): void {
+  if (!isRecord(body) || !Array.isArray(body.results)) {
+    console.warn(`Response keys: ${isRecord(body) ? Object.keys(body).join(', ') : typeof body}`);
+    return;
+  }
+  for (const row of body.results.filter(isRecord)) {
+    const properties = isRecord(row.properties) ? row.properties : {};
+    console.warn(`Row properties: ${Object.keys(properties).join(', ')}`);
+    console.warn(`Row Link: ${JSON.stringify(properties.Link)}`);
+  }
+}
+
 async function findRowIds(config: SyncConfig, slug: string): Promise<string[]> {
   const body = await notionRequest(config, 'POST', `/data_sources/${config.dataSourceId}/query`, {
     filter: { property: 'Link', url: { contains: `problems/${slug}` } },
   });
   const ids = matchingRowIds(body, slug);
-  if (ids.length === 0) console.warn(`Query returned ${resultCount(body)} row(s) for ${slug}, none matched.`);
+  if (ids.length === 0) {
+    console.warn(`Query returned ${resultCount(body)} row(s) for ${slug}, none matched.`);
+    logRowShapes(body);
+  }
   return ids;
 }
 

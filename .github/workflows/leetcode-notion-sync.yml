@@ -1,0 +1,26 @@
+name: LeetCode to Notion sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '[0-9]*-*/**'
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - name: Mark solved problems Done in Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DSA_DATA_SOURCE_ID: ${{ vars.NOTION_DSA_DATA_SOURCE_ID }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: bun run scripts/leetcode-notion-sync.ts

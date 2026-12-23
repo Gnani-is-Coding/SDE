@@ -5,10 +5,11 @@ Interview prep, Dec 2026 onwards. Plan and pass tests live in Notion (SDE → In
 | Folder | What goes here |
 | --- | --- |
 | `practice/js` | Array drills, polyfills, output questions |
-| `practice/dsa` | One file per problem, named by tracker number: `001-contains-duplicate.ts` plus its `.test.ts` |
 | `practice/lld` | Low-level design: ATM, parking lot, calendar, LRU |
 | `notes/system-design` | One markdown file per design |
 | `app/(questions)` | Machine coding builds |
+
+DSA is practised on LeetCode (TypeScript). Accepted solutions sync to GitHub via LeetHub. LeetCode Premium problems are solved here instead, in `practice/dsa` (mark them Done in Notion by hand).
 
 ## Rules
 
@@ -21,5 +22,5 @@ Interview prep, Dec 2026 onwards. Plan and pass tests live in Notion (SDE → In
 ```bash
 bun run test                     # watch all tests
 bun run test practice/js         # one folder
-bunx vitest run practice/dsa/001 # one file, once
+bunx vitest run practice/js/debounce # one file, once
 ```

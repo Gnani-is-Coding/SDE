@@ -40,10 +40,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Array
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0001-two-sum](https://github.com/Gnani-is-Coding/SDE/tree/main/0001-two-sum/) | Easy |
 | [0217-contains-duplicate](https://github.com/Gnani-is-Coding/SDE/tree/main/0217-contains-duplicate/) | Easy |
 ## Hash Table
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0001-two-sum](https://github.com/Gnani-is-Coding/SDE/tree/main/0001-two-sum/) | Easy |
 | [0217-contains-duplicate](https://github.com/Gnani-is-Coding/SDE/tree/main/0217-contains-duplicate/) | Easy |
 | [0242-valid-anagram](https://github.com/Gnani-is-Coding/SDE/tree/main/0242-valid-anagram/) | Easy |
 ## Sorting

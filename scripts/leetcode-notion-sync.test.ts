@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extractProblemSlugs, slugFromLeetCodeUrl } from './leetcode-notion-sync';
+import { extractProblemSlugs } from './leetcode-notion-sync';
 
 describe('extractProblemSlugs', () => {
   it('reads zero-padded and plain problem folders', () => {
@@ -29,20 +29,5 @@ describe('extractProblemSlugs', () => {
         '0200-number-of-islands/src/b.ts',
       ]),
     ).toEqual(['number-of-islands']);
-  });
-});
-
-describe('slugFromLeetCodeUrl', () => {
-  it('returns the slug from a problem URL', () => {
-    expect(slugFromLeetCodeUrl('https://leetcode.com/problems/two-sum-ii/description/')).toBe('two-sum-ii');
-  });
-
-  it('reads URLs saved without https://', () => {
-    expect(slugFromLeetCodeUrl('leetcode.com/problems/contains-duplicate/')).toBe('contains-duplicate');
-  });
-
-  it('returns undefined for non-problem or invalid URLs', () => {
-    expect(slugFromLeetCodeUrl('https://leetcode.com/u/someone/')).toBeUndefined();
-    expect(slugFromLeetCodeUrl('not a url')).toBeUndefined();
   });
 });

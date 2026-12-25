@@ -35,6 +35,10 @@ A `UserCard` that shows name, role and an optional avatar.
 
 Fetch posts from `https://jsonplaceholder.typicode.com/posts?_limit=10`.
 
+**Situation:** you're building the "Latest posts" feed of a blog app. On load the feed fetches posts and shows each post's title (bold) and body. Networks fail, so the user must always see what's happening: loading, the posts, or a friendly error with a Retry button. Build it in `fetch-posts/page.tsx`.
+
+Each post from the API looks like `{ userId: number, id: number, title: string, body: string }`. Write the type yourself.
+
 - Show `Loading...`, then the list, or an error message with a Retry button.
 - Model status as one union: `"idle" | "loading" | "success" | "error"`, not three booleans.
 - Check `response.ok`. A 404 is an error, even though `fetch` does not throw on it.
@@ -45,6 +49,8 @@ Fetch posts from `https://jsonplaceholder.typicode.com/posts?_limit=10`.
 ## 4. useDebounce hook (35 min)
 
 `useDebounce<T>(value: T, delay: number): T` returns the value only after it stops changing for `delay` ms.
+
+**Situation:** the posts feed needs a search box. Filtering on every keystroke makes the list flicker while the user types, so the filter should only run once the user stops typing for 400 ms. Put the hook in `components/useDebounce.ts`; filter titles case-insensitively on `fetch-posts/page.tsx`, without fetching again.
 
 - Use it on a search input that filters the posts from part 3.
 - Clear the timer in the effect cleanup.

@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react'
 
 export type callMethods = "POST" | 'GET' | 'PUT' | 'DELETE'
 
-interface Options<G> {
+export interface Options<G> {
     method: callMethods,
     body?: G,
 }

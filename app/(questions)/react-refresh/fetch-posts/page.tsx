@@ -1,21 +1,30 @@
 'use client'
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import PostCard from './PostCard'
-import useApi, { callMethods } from '../components/useApi'
+import useApi, { type Options } from '../components/useApi'
+import { useDebounce } from '../components/useDebounce'
 
 const ENDPOINT = "https://jsonplaceholder.typicode.com/posts?_limit=10"
-const apiOptions = {
-    method: 'GET' as callMethods
+const apiOptions: Options<unknown> = {
+    method: 'GET'
 }
 
 export type Post = {
+    id: number,
     userId: number,
     title: string,
     body: string
 }
 
-function page() {
-    const { status, data: postsData, callApi: callPosts, error } = useApi<Post[]>(ENDPOINT, apiOptions)
+function Page() {
+    const [search, setSearch] = useState<null | string>(null)
+    const { status, data: postsData, callApi: callPosts } = useApi<Post[]>(ENDPOINT, apiOptions)
+
+    const filterSearch = useCallback((searchQuery: string) => {
+        setSearch(searchQuery)
+    }, [])
+
+    const debounceSearch = useDebounce(filterSearch, 400)
 
     function handleRetry() {
         callPosts()
@@ -28,21 +37,22 @@ function page() {
         return () => abortController.abort()
     }, [callPosts])
 
-    console.log("ERROR", error)
+    const filteredPostsData = search && postsData ? (postsData.filter(items => items.title.toLowerCase().includes(search.toLowerCase()))) : postsData
     return (
         <div className='h-screen w-screen py-10 gap-2 flex flex-col items-center'>
+            <input type="text" className="border-2 p-2" onChange={(e) => debounceSearch(e.target.value)} />
             <div className='h-full w-3xl border-2 rounded-lg p-4 border-amber-900 '>
                 {status === "loading" && (
                     <div>Loading in here ....</div>
                 )}
                 {status === 'error' && (
                     <div className='flex flex-col gap-4 p-4'>
-                        <h1 className='text-white'>Ops Somethinf went Wrong !</h1>
+                        <h1 className='text-red-600'>Oops, something went wrong!</h1>
                         <button className=' p-2 w-fit rounded-xl cursor-pointer bg-blue-400 text-white' onClick={handleRetry}>Try Again :{")"}</button>
                     </div>
                 )}
                 {status === 'success' && <ul className='h-full overflow-auto'>
-                    {postsData?.map((card: Post, i) => <PostCard key={`${card.userId}-${i}`} title={card.title} body={card.body} />)}
+                    {filteredPostsData?.map((card: Post) => <PostCard key={card.id} title={card.title} body={card.body} />)}
                 </ul>
                 }
             </div>
@@ -50,4 +60,4 @@ function page() {
     )
 }
 
-export default page
+export default Page

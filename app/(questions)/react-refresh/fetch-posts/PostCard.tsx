@@ -1,7 +1,7 @@
 import React from 'react'
 import { Post } from './page'
 
-type IpostCard = Omit<Post, 'userId'>
+type IpostCard = Omit<Post, 'userId' | 'id'>
 
 function PostCard({ title, body }: IpostCard) {
     return (

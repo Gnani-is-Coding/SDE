@@ -17,7 +17,6 @@ export type Post = {
 function page() {
     const { status, data: postsData, callApi: callPosts, error } = useApi<Post[]>(ENDPOINT, apiOptions)
 
-
     function handleRetry() {
         callPosts()
     }
@@ -32,7 +31,7 @@ function page() {
     console.log("ERROR", error)
     return (
         <div className='h-screen w-screen py-10 gap-2 flex flex-col items-center'>
-            <div className='h-screen w-3xl border-2 rounded-lg p-4 border-amber-900 '>
+            <div className='h-full w-3xl border-2 rounded-lg p-4 border-amber-900 '>
                 {status === "loading" && (
                     <div>Loading in here ....</div>
                 )}
@@ -42,7 +41,7 @@ function page() {
                         <button className=' p-2 w-fit rounded-xl cursor-pointer bg-blue-400 text-white' onClick={handleRetry}>Try Again :{")"}</button>
                     </div>
                 )}
-                {status === 'success' && <ul className='h-max overflow-auto'>
+                {status === 'success' && <ul className='h-full overflow-auto'>
                     {postsData?.map((card: Post, i) => <PostCard key={`${card.userId}-${i}`} title={card.title} body={card.body} />)}
                 </ul>
                 }

@@ -11,9 +11,15 @@ function topKFrequent(nums: number[], k: number): number[] {
     }
     // console.log({freqWise})
     const output = []
-    for(let i = nums.length; i>=1; i--){
-        output.push(...freqWise[i])
+    for(let i = nums.length; i >0 && output.length < k; i--){
+        for(const b of freqWise[i]){
+            output.push(b)
+            if (output.length === k) break;
+        }
     }
+
     // console.log({output})
-    return output.slice(0,k)
+    return output
+    // TC: O(n)
+    // SC: O(n)
 };

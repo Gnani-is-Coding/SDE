@@ -13,4 +13,6 @@ function isPalindrome(s: string): boolean {
     }
 
     return true
+    // TC: O(n)
+    // SC O(n)
 };

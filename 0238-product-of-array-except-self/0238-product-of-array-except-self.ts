@@ -10,6 +10,5 @@ function productExceptSelf(nums: number[]): number[] {
         output[i] = leftPrefixProd[i] * rightProd
         rightProd *= nums[i] 
     }
-    console.log(leftPrefixProd)
     return output
 };

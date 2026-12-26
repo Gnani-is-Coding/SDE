@@ -6,14 +6,14 @@ function topKFrequent(nums: number[], k: number): number[] {
     const freqWise: number[][] = Array.from({length: nums.length + 1}, () => [])
     
     for (const [n,freq] of count){
-        console.log(n, freq)
+        // console.log(n, freq)
         freqWise[freq].push(n)
     }
-    console.log({freqWise})
+    // console.log({freqWise})
     const output = []
     for(let i = nums.length; i>=1; i--){
         output.push(...freqWise[i])
     }
-    console.log({output})
+    // console.log({output})
     return output.slice(0,k)
 };

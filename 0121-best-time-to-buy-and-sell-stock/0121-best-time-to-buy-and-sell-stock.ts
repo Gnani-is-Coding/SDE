@@ -8,4 +8,6 @@ function maxProfit(prices: number[]): number {
     }
     // console.log(minPrefix)
     return profit
+    //T.C: O(n)
+    // S.C: O(1)
 };

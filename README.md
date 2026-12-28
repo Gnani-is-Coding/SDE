@@ -42,6 +42,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | ------- | ------- |
 | [0001-two-sum](https://github.com/Gnani-is-Coding/SDE/tree/main/0001-two-sum/) | Easy |
 | [0049-group-anagrams](https://github.com/Gnani-is-Coding/SDE/tree/main/0049-group-anagrams/) | Medium |
+| [0121-best-time-to-buy-and-sell-stock](https://github.com/Gnani-is-Coding/SDE/tree/main/0121-best-time-to-buy-and-sell-stock/) | Easy |
 | [0128-longest-consecutive-sequence](https://github.com/Gnani-is-Coding/SDE/tree/main/0128-longest-consecutive-sequence/) | Medium |
 | [0217-contains-duplicate](https://github.com/Gnani-is-Coding/SDE/tree/main/0217-contains-duplicate/) | Easy |
 | [0238-product-of-array-except-self](https://github.com/Gnani-is-Coding/SDE/tree/main/0238-product-of-array-except-self/) | Medium |
@@ -100,4 +101,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0128-longest-consecutive-sequence](https://github.com/Gnani-is-Coding/SDE/tree/main/0128-longest-consecutive-sequence/) | Medium |
+## Dynamic Programming
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0121-best-time-to-buy-and-sell-stock](https://github.com/Gnani-is-Coding/SDE/tree/main/0121-best-time-to-buy-and-sell-stock/) | Easy |
 <!---LeetCode Topics End-->

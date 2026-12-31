@@ -1,5 +1,3 @@
-import { error } from "node:console"
-
 export function promiseAll<T>(values: Iterable<T | PromiseLike<T>>): Promise<T[]> {
   return new Promise((res, rej) => {
     const items = Array.from(values)
@@ -57,7 +55,7 @@ export function promiseAny<T>(values: Iterable<T | PromiseLike<T>>): Promise<T> 
   return new Promise((res, rej) => {
     const items = Array.from(values)
     let rejections = 0
-    const errors = []
+    const errors: unknown[] = []
 
     if (!items.length) {
       return rej(new AggregateError([]))

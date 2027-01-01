@@ -53,6 +53,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0001-two-sum](https://github.com/Gnani-is-Coding/SDE/tree/main/0001-two-sum/) | Easy |
+| [0003-longest-substring-without-repeating-characters](https://github.com/Gnani-is-Coding/SDE/tree/main/0003-longest-substring-without-repeating-characters/) | Medium |
 | [0049-group-anagrams](https://github.com/Gnani-is-Coding/SDE/tree/main/0049-group-anagrams/) | Medium |
 | [0128-longest-consecutive-sequence](https://github.com/Gnani-is-Coding/SDE/tree/main/0128-longest-consecutive-sequence/) | Medium |
 | [0217-contains-duplicate](https://github.com/Gnani-is-Coding/SDE/tree/main/0217-contains-duplicate/) | Easy |
@@ -69,6 +70,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## String
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0003-longest-substring-without-repeating-characters](https://github.com/Gnani-is-Coding/SDE/tree/main/0003-longest-substring-without-repeating-characters/) | Medium |
 | [0049-group-anagrams](https://github.com/Gnani-is-Coding/SDE/tree/main/0049-group-anagrams/) | Medium |
 | [0125-valid-palindrome](https://github.com/Gnani-is-Coding/SDE/tree/main/0125-valid-palindrome/) | Easy |
 | [0242-valid-anagram](https://github.com/Gnani-is-Coding/SDE/tree/main/0242-valid-anagram/) | Easy |
@@ -114,4 +116,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0011-container-with-most-water](https://github.com/Gnani-is-Coding/SDE/tree/main/0011-container-with-most-water/) | Medium |
+## Sliding Window
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0003-longest-substring-without-repeating-characters](https://github.com/Gnani-is-Coding/SDE/tree/main/0003-longest-substring-without-repeating-characters/) | Medium |
 <!---LeetCode Topics End-->

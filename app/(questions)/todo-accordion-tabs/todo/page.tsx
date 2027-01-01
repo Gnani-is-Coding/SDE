@@ -110,6 +110,7 @@ export default function TodoPage() {
                 className="h-4 w-4 shrink-0 accent-indigo-600"
                 onChange={() => onTaskDone(todo.id)}
                 value={todo.done}
+                checked={todo.done}
               />
               <label
                 htmlFor={`todo-${todo.id}`}

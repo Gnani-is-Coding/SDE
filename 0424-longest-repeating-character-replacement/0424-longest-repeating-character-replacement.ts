@@ -11,7 +11,7 @@ function characterReplacement(s: string, k: number): number {
         count.set(sArr[i], (count.get(sArr[i]) ?? 0) + 1 )
         maxFreq = Math.max(maxFreq, Math.max(...[...count.values()]))
 
-        console.log(maxFreq)
+        // console.log(maxFreq)
         if( (i-j+1) - maxFreq > k) {
             count.set(sArr[j], count.get(sArr[j]) - 1)
             j++

@@ -9,7 +9,7 @@ function isValid(s: string): boolean {
     ])
     const stack =[]
     for(let i of s){
-        console.log(stack[stack.length - 1], dict.get(i))
+        // console.log(stack[stack.length - 1], dict.get(i))
         const stackLastEl = stack[stack.length - 1]
         const isOpen = ['(', '{', '[']?.includes(stackLastEl)
         if( isOpen && stackLastEl === dict.get(i)) {
@@ -20,6 +20,6 @@ function isValid(s: string): boolean {
         }
     }
 
-    console.log(stack)
+    // console.log(stack)
     return !Boolean(stack.length)
 };

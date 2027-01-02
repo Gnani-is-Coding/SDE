@@ -71,6 +71,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0003-longest-substring-without-repeating-characters](https://github.com/Gnani-is-Coding/SDE/tree/main/0003-longest-substring-without-repeating-characters/) | Medium |
+| [0020-valid-parentheses](https://github.com/Gnani-is-Coding/SDE/tree/main/0020-valid-parentheses/) | Easy |
 | [0049-group-anagrams](https://github.com/Gnani-is-Coding/SDE/tree/main/0049-group-anagrams/) | Medium |
 | [0125-valid-palindrome](https://github.com/Gnani-is-Coding/SDE/tree/main/0125-valid-palindrome/) | Easy |
 | [0242-valid-anagram](https://github.com/Gnani-is-Coding/SDE/tree/main/0242-valid-anagram/) | Easy |
@@ -120,4 +121,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0003-longest-substring-without-repeating-characters](https://github.com/Gnani-is-Coding/SDE/tree/main/0003-longest-substring-without-repeating-characters/) | Medium |
+## Stack
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0020-valid-parentheses](https://github.com/Gnani-is-Coding/SDE/tree/main/0020-valid-parentheses/) | Easy |
+## Bracket Sequences
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0020-valid-parentheses](https://github.com/Gnani-is-Coding/SDE/tree/main/0020-valid-parentheses/) | Easy |
 <!---LeetCode Topics End-->
